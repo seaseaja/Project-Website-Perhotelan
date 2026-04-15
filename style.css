@@ -1,0 +1,230 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  display: flex;
+  height: 100vh;
+  background-color: #f4f4f4;
+}
+
+/* SIDEBAR */
+.sidebar {
+  width: 250px;
+  background-color: #0d1b2a;
+  color: white;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.2rem;
+  margin-bottom: 30px;
+}
+
+.logo img {
+  width: 30px;
+}
+
+.sidebar ul {
+  list-style: none;
+}
+
+.sidebar ul li {
+  margin: 15px 0;
+}
+
+.sidebar ul li a {
+  color: white;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.collapse-btn {
+  background-color: #1b263b;
+  color: white;
+  border: none;
+  padding: 10px;
+  cursor: pointer;
+  border-radius: 4px;
+}
+
+/* CONTENT */
+.content {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: white;
+  padding: 15px 30px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.user-info {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  font-size: 14px;
+}
+
+.profile-pic {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+}
+
+.notification, .message {
+  position: relative;
+  cursor: pointer;
+  font-size: 18px;
+}
+
+.notification sup, .message sup {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  background-color: red;
+  color: white;
+  border-radius: 50%;
+  padding: 2px 6px;
+  font-size: 10px;
+}
+
+/* HERO SECTION */
+.hero {
+  position: relative;
+  height: 100%;
+  background-image: url('https://images.unsplash.com/photo-1582719478170-26fc0c1e7513');  /* kolam renang malam */
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #deb887;
+  text-align: center;
+  background-color: #1a1a1a;
+}
+
+.overlay {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+}
+
+.hero-text {
+  position: relative;
+  z-index: 1;
+  max-width: 700px;
+  padding: 20px;
+}
+
+.hero h1 {
+  font-size: 2.5rem;
+  margin-bottom: 20px;
+  color: #deb887;
+}
+
+
+.hero p {
+  font-size: 1.1rem;
+  margin-bottom: 30px;
+  color: #deb887;
+}
+
+/* Favorites Cards */
+.favorites-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+  padding: 20px;
+  background-color: #f4f4f4;
+}
+
+.favorite-card {
+  position: relative;
+  background-color: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+  overflow: hidden;
+  color: #333;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.favorite-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 8px 16px rgba(0,0,0,0.25);
+}
+
+.favorite-card img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  border-top-left-radius: 12px;
+  border-top-right-radius: 12px;
+}
+
+.favorite-label {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background-color: rgba(0,0,0,0.75);
+  color: #fff;
+  padding: 5px 14px;
+  border-radius: 22px;
+  font-size: 1rem;
+  font-weight: 700;
+  user-select: none;
+  cursor: pointer;
+  pointer-events: auto;
+  z-index: 10000;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+  transition: background-color 0.3s ease;
+}
+
+.favorite-label:hover {
+  background-color: rgba(0,0,0,0.9);
+}
+
+.favorite-card-content {
+  padding: 18px 24px 24px 24px;
+}
+
+.favorite-card-content h3 {
+  margin-bottom: 10px;
+  font-size: 1.3rem;
+  color: #222;
+}
+
+.favorite-card-content p {
+  font-size: 1rem;
+  color: #555;
+  line-height: 1.4;
+}
+
+.favorite-btn {
+  padding: 5px 10px; /* Jarak internal */
+}
+
+/* Jika perlu tambahkan margin eksternal */
+.favorite-btn {
+  margin-right: 10px; /* Jarak dari elemen sebelah kanan */
+}
+
+/* Custom background for review form to match user requested black */
+.bg-review-black {
+  background-color: #3a3a3a;
+}
