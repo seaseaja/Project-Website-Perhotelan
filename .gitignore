@@ -1,0 +1,4 @@
+/uploads/*
+!/uploads/default_user.png
+.env
+.DS_Store

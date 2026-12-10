@@ -1,7 +1,8 @@
 <?php
-require_once 'Auth.php';
-require_once 'Favorite_model.php';
-require_once 'Favorite_view.php';
+require_once __DIR__ . '/classes/Auth.php';
+require_once __DIR__ . '/database.php';
+require_once __DIR__ . '/favorite_model.php';
+require_once __DIR__ . '/favorite_view.php';
 
 class FavoriteController {
     public function showFavorites() {
@@ -16,4 +17,5 @@ class FavoriteController {
         $view->render($favoriteRooms);
     }
 }
-?>
+
+(new FavoriteController())->showFavorites();

@@ -78,6 +78,11 @@ if (isset($_SESSION['user_id'])) {
         <div id="register-form" class="form-container rounded-2xl text-black bg-black mx-auto">
             <h2 class="text-3xl font-bold text-center mb-2" style="color:#deb887;">Create Account</h2>
             <p class="text-center font-bold mb-8" style="color:#deb887;">Grand Horrizon Hotel</p>
+            <?php if (!empty($_SESSION['auth_error'])): ?>
+                <div role="alert" style="background:#3b0d0d;border:1px solid #b45309;color:#fde68a;padding:.75rem 1rem;border-radius:.5rem;margin-bottom:1rem;">
+                    <?php echo htmlspecialchars($_SESSION['auth_error']); unset($_SESSION['auth_error']); ?>
+                </div>
+            <?php endif; ?>
             <form id="registerForm" action="auth.php" method="POST" class="space-y-6" enctype="multipart/form-data">
                 <input type="hidden" name="action" value="register" />
                 <div>
@@ -102,7 +107,7 @@ if (isset($_SESSION['user_id'])) {
                 </div>
                 <div>
                     <label for="register-password" class="block text-sm font-medium mb-1" style="color:#deb887;">Password</label>
-                    <input type="password" id="register-password" name="password" required 
+                    <input type="password" id="register-password" name="password" minlength="8" autocomplete="new-password" required 
                            class="w-full px-4 py-3 rounded-lg bg-white border border-gray-300 input-highlight text-black placeholder-gray-700 focus:outline-none" />
                 </div>
                 <div>

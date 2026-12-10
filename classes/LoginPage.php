@@ -94,7 +94,12 @@ class LoginPage {
                 <div id="login-form" class="form-container rounded-2xl text-black bg-black mx-auto">
                     <h2 class="text-3xl font-bold text-center mb-2" style="color:#deb887;">Welcome</h2>
                     <p class="text-center font-bold mb-8" style="color:#deb887;">Sign in to your account</p>
-                    <form id="loginForm" action="auth.php" method="POST" class="space-y-6">
+                    <?php if (!empty($_SESSION['auth_error'])): ?>
+                <div role="alert" style="background:#3b0d0d;border:1px solid #b45309;color:#fde68a;padding:.75rem 1rem;border-radius:.5rem;margin-bottom:1rem;">
+                    <?php echo htmlspecialchars($_SESSION['auth_error']); unset($_SESSION['auth_error']); ?>
+                </div>
+            <?php endif; ?>
+            <form id="loginForm" action="auth.php" method="POST" class="space-y-6">
                         <input type="hidden" name="action" value="login" />
                         <div>
                             <label for="login-email" class="block text-sm font-medium mb-1" style="color:#deb887;">Email</label>

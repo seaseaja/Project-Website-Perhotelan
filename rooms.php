@@ -22,7 +22,7 @@ if (!isset($_SESSION['user_id'])) {
     // Cek apakah sudah difavoritkan
     $check_sql = "SELECT * FROM favorites WHERE user_id = ? AND item_id = ? AND item_type = ?";
     $stmt = $conn->prepare($check_sql);
-    $stmt->bind_param("iii", $user_id, $item_id, $item_type);
+    $stmt->bind_param("iis", $user_id, $item_id, $item_type);
     $stmt->execute();
     $result = $stmt->get_result();
 
@@ -30,12 +30,12 @@ if (!isset($_SESSION['user_id'])) {
         // Hapus dari favorit
         $delete_sql = "DELETE FROM favorites WHERE user_id = ? AND item_id = ? AND item_type = ?";
         $stmt = $conn->prepare($delete_sql);
-        $stmt->bind_param("iii", $user_id, $item_id, $item_type);
+        $stmt->bind_param("iis", $user_id, $item_id, $item_type);
     } else {
         // Tambahkan ke favorit
         $insert_sql = "INSERT INTO favorites (user_id, item_id, item_type) VALUES (?, ?, ?)";
         $stmt = $conn->prepare($insert_sql);
-        $stmt->bind_param("iii", $user_id, $item_id, $item_type);
+        $stmt->bind_param("iis", $user_id, $item_id, $item_type);
     }
 
     $stmt->execute();
@@ -743,5 +743,6 @@ echo '<div class="relative p-4 rounded-lg bg-gray-900 shadow-sm">';
         <!-- Google Maps API -->
 <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCBfaV7HjZIjUFY35H_jE3UA5Y_OO_JJhM&callback=initMap" async defer></script>
 
+<script src="script.js"></script>
 </body>
 </html>

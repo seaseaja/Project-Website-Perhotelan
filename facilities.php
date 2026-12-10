@@ -2,7 +2,7 @@
 include 'koneksi.php';
 
 // Query to get all facilities
-$sql = "SELECT nama, url_gambar, jenis FROM fasilitas_hotel ORDER BY jenis, nama";
+$sql = "SELECT nama, gambar AS url_gambar, jenis FROM fasilitas_hotel ORDER BY jenis, nama";
 $result = $conn->query($sql);
 
 $internalFacilities = [];

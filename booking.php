@@ -24,6 +24,7 @@ try {
 }
 
 $facilities = $booking->getFacilityList();
+$facility_prices = []; // facilities are included in the room rate
 $errors = [];
 $success = false;
 $total_price = 0;

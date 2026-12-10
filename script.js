@@ -1,3 +1,12 @@
+// Swap any broken image (missing upload or room photo) for a neutral placeholder.
+document.addEventListener("error", function (event) {
+    const img = event.target;
+    if (img.tagName === "IMG" && !img.dataset.fallback) {
+        img.dataset.fallback = "1";
+        img.src = "images/placeholder.svg";
+    }
+}, true);
+
 document.addEventListener("DOMContentLoaded", function () {
     // Initialize components
     initMobileMenu();
